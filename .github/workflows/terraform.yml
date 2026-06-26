@@ -1,0 +1,59 @@
+name: 'Terraform Manual & CI/CD'
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Select the Terraform action to run'
+        required: true
+        default: 'plan'
+        type: choice
+        options:
+        - plan
+        - apply
+
+jobs:
+  terraform:
+    name: 'Terraform Execution'
+    runs-on: ubuntu-latest
+
+    # ADD THIS: Tells ALL steps to look inside the "infra" folder
+    defaults:
+      run:
+        working-directory: ./infra 
+
+    steps:
+    # 1. Checkout the repository code
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 2. Install the specific version of Terraform CLI
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: "1.7.0"
+
+    # 3. Initialize the working directory (downloads providers/modules)
+    - name: Terraform Init
+      run: terraform init
+
+    # 4. Validate the syntax of configuration files
+    - name: Terraform Validate
+      run: terraform validate
+
+    # 5. Run PLAN if triggered by Push, PR, or manual "plan" selection
+    - name: Terraform Plan
+      if: |
+        github.event_name == 'push' || 
+        github.event_name == 'pull_request' || 
+        (github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'plan')
+      run: terraform plan
+
+    # 6. Run APPLY only if manually triggered and "apply" was selected
+    - name: Terraform Apply
+      if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'apply'
+      run: terraform apply -auto-approve

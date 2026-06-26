@@ -1,0 +1,43 @@
+name: Azure Deployment Module
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+      azure_webapp_name:
+        required: true
+        type: string
+
+jobs:
+  run-deploy:
+    runs-on: ubuntu-latest
+    environment: 
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build Application
+        run: |
+          npm ci
+          npm run build --if-present
+
+      # Step 1: Log in using Azure credentials stored securely in GitHub Secrets
+      - name: Log into Azure
+        uses: azure/login@v2
+        with:
+          creds: 
+
+      # Step 2: Push your built code directly to your target Azure Web App
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 
+          package: '.' # Deploys current directory (adjust if your build goes to dist/ or build/)

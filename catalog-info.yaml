@@ -1,0 +1,26 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: AgenticTest3
+  description: Agentic application scaffolded from the Agentic Application Builder template
+  annotations:
+    github.com/project-slug: AI-and-F/AgenticTest3
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - nodejs
+    - ai
+    - agentic
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-agentic
+  providesApis:
+    - AgenticTest3-api
+
+  dependsOn:
+
+    - resource:default/qdrant-db
+
+
+    - resource:default/brave-search-mcp-server
+

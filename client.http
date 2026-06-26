@@ -1,0 +1,11 @@
+### Localhost
+GET http://localhost:3000/health HTTP/1.1
+content-type: application/json
+
+### Localhost
+POST http://localhost:3000/chat HTTP/1.1
+content-type: application/json
+
+{
+   "query": "What is the weather like in Boston today?"
+}

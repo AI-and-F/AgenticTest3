@@ -1,0 +1,9 @@
+site_name: AgenticTest3
+site_description: Agentic application built with LangGraph, Express, and OpenAI
+docs_dir: docs
+
+nav:
+  - Home: index.md
+
+plugins:
+  - techdocs-core
